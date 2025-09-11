@@ -14,7 +14,11 @@ def vector_magnitude(data):
         array of the magnitude of a vector
 
     """
-    raise NotImplementedError
+    mag = []
+    for point in data:
+        mag.append(numpy.linalg.norm([point[1],point[2],point[3]]))
+    print (mag)
+    return mag
 
 
 def moving_average(data, window_size):

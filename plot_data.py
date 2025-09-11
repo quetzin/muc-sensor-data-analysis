@@ -11,5 +11,10 @@ def plot_data(data):
     plt.legend(loc='upper right')
     plt.show()
 
+def plot_mag(data):
+    plt.title('Magnitude Plot')
+    plt.plot(data, label="mag")
+    plt.legend(loc='upper right')
+    plt.show()
 
 # plot_data("test.csv")

@@ -1,5 +1,6 @@
 import parser_data
-from plot_data import plot_data
+import util
+from plot_data import plot_data, plot_mag
 
 
 def segment_climbing_walking(data):
@@ -14,7 +15,8 @@ def segment_climbing_walking(data):
     '''
 
     print ('segment_climbing_walking')
-    plot_data(data)
+    mag = util.vector_magnitude(data)
+    plot_mag(mag)
 
     return data
 
@@ -30,7 +32,7 @@ def count_steps(data):
 
 def main():
     # Get data
-    file_name = "test.csv"  # Change this to your data file name
+    file_name = "climb_steps.csv"  # Change this to your data file name
     data = parser_data.get_data(file_name)
     segmented_data = segment_climbing_walking(data)
     number_of_steps = count_steps(segmented_data)
