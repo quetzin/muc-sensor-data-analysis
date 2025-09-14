@@ -10,12 +10,12 @@ def clean_data(data):
     #print (data)
     for timestamp, x_axis, y_axis, z_axis in data:
         #print(f"Timestamp: {timestamp}, x_axis: {x_axis}, y_axis: {y_axis}, z_axis: {z_axis}")
-        if 13.0 <= timestamp <= 38.0:
+        if 8.0 <= timestamp <= 35.0:
             filtered_data.append((timestamp, x_axis, y_axis, z_axis))
 
     #print(f"Filtered data: {filtered_data}")
     print ("Create new file without garbage data and save it in data folder")
-    file_name_clean = "walking_steps_clean.csv"
+    file_name_clean = "walking_steps_clean_2.csv"
     file_path = 'data/'+file_name_clean
 
     #format the list to a str
@@ -38,7 +38,7 @@ def clean_data(data):
 
 def main():
     # Get data
-    file_name = "walking_steps_1.csv"  # Change to your file name
+    file_name = "walking_steps_2.csv"  # Change to your file name
     data = parser_data.get_data(file_name) #data -- time,X,Y,Z
     clean_data(data)
 
