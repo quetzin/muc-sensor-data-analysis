@@ -5,18 +5,40 @@ from plot_data import plot_data
 
 def clean_data(data):
     print ("Write code to remove garbage data")
+    filtered_data = [] #empty list to store results
 
+    #print (data)
+    for timestamp, x_axis, y_axis, z_axis in data:
+        #print(f"Timestamp: {timestamp}, x_axis: {x_axis}, y_axis: {y_axis}, z_axis: {z_axis}")
+        if 13.0 <= timestamp <= 38.0:
+            filtered_data.append((timestamp, x_axis, y_axis, z_axis))
 
+    #print(f"Filtered data: {filtered_data}")
     print ("Create new file without garbage data and save it in data folder")
     file_name_clean = "walking_steps_clean.csv"
+    file_path = 'data/'+file_name_clean
 
+    #format the list to a str
+    lines = []
+    for timestamp, x_axis, y_axis, z_axis in filtered_data:
+        line = f"{timestamp},{x_axis},{y_axis},{z_axis}\n"
+        lines.append(line)
 
+    #join lines into single str
+    output_str = "".join(lines)
+
+    try:
+        with open(file_path, 'w') as file:
+            file.write(output_str)
+            print(f"File {file_name_clean} has been created")
+    except FileNotFoundError:
+        print(f"Error: Folder 'data' not found.")
 
 
 
 def main():
     # Get data
-    file_name = "walking_steps.csv"  # Change to your file name
+    file_name = "walking_steps_1.csv"  # Change to your file name
     data = parser_data.get_data(file_name) #data -- time,X,Y,Z
     clean_data(data)
 

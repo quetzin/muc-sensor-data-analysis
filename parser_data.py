@@ -13,4 +13,4 @@ def get_data(file_name):
     return data 
 
 
-# print get_data("test.csv")
+# print get_data("walking_steps_1.csv")
