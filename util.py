@@ -14,7 +14,7 @@ def vector_magnitude(data):
         array of the magnitude of a vector
 
     """
-    raise NotImplementedError
+    return numpy.array([numpy.sqrt(x**2 + y**2 + z**2) for x, y, z in data])
 
 
 def moving_average(data, window_size):
@@ -38,4 +38,5 @@ def moving_average(data, window_size):
         https://docs.scipy.org/doc/numpy/reference/generated/numpy.convolve.html
 
     """
-    raise NotImplementedError
+    window = numpy.ones(window_size) / window_size
+    return numpy.convolve(data, window, mode='same')
